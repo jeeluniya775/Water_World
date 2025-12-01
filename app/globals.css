@@ -24,3 +24,25 @@ body {
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
 }
+
+/* Staggered Menu Styles */
+.menu-item-link {
+  @apply block px-4 py-3 sm:px-6 sm:py-4 text-lg sm:text-xl font-semibold text-gray-900 dark:text-white rounded-lg transition-all duration-300 relative overflow-hidden;
+}
+
+.menu-item-link::before {
+  content: '';
+  @apply absolute bottom-0 left-0 w-full h-0.5 bg-blue-600 dark:bg-blue-400 transform -translate-x-full transition-transform duration-300;
+}
+
+.menu-item-link:hover::before {
+  @apply translate-x-0;
+}
+
+.menu-item-link:hover {
+  @apply bg-blue-50 dark:bg-gray-800 text-blue-600 dark:text-blue-400 pl-6 sm:pl-8;
+}
+
+.menu-item-text {
+  @apply relative z-10 block;
+}
