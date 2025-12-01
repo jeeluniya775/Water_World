@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import StaggeredMenu from "./components/StaggeredMenu";
+import Shuffle from "./components/Shuffle";
 
 export default function Home() {
   const menuItems = [
@@ -18,7 +19,7 @@ export default function Home() {
   ];
 
   return (
-    <div style={{ height: '100vh', background: '#1a1a1a' }}>
+    <div style={{ background: '#1a1a1a', minHeight: '100vh' }}>
       <StaggeredMenu
         position="right"
         items={menuItems}
@@ -33,6 +34,34 @@ export default function Home() {
         accentColor="#ff6b6b"
         isFixed={true}
       />
+
+      <main style={{
+        height: '100vh',
+        display: 'flex',
+        alignItems: 'center',
+        justifyContent: 'center',
+        overflow: 'hidden'
+      }}>
+        <Shuffle
+          text="STAY"
+          shuffleDirection="right"
+          duration={0.35}
+          animationMode="evenodd"
+          shuffleTimes={1}
+          ease="power3.out"
+          stagger={0.03}
+          threshold={0.1}
+          triggerOnce={true}
+          triggerOnHover={true}
+          respectReducedMotion={true}
+          style={{
+            fontSize: '6rem',
+            fontWeight: 700,
+            letterSpacing: '8px',
+            color: '#B19EEF'
+          }}
+        />
+      </main>
     </div>
   );
 }
