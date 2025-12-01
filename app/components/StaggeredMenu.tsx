@@ -418,8 +418,27 @@ export const StaggeredMenu: React.FC<StaggeredMenuProps> = ({
         })()}
       </div>
       <header className="staggered-menu-header" aria-label="Main navigation header">
-        <div className="sm-logo" aria-label="Logo" style={{ color: accentColor }}>
-          <span className="sm-logo-text">STAY</span>
+        <div className="sm-logo" aria-label="Logo">
+          <Shuffle
+            text="STAY"
+            shuffleDirection="right"
+            duration={0.35}
+            animationMode="evenodd"
+            shuffleTimes={1}
+            ease="power3.out"
+            stagger={0.03}
+            threshold={0.5}
+            triggerOnce={true}
+            triggerOnHover={true}
+            respectReducedMotion={true}
+            tag="span"
+            style={{
+              fontSize: '1.5rem',
+              fontWeight: 700,
+              letterSpacing: '2px',
+              color: accentColor,
+            }}
+          />
         </div>
         <button
           ref={toggleBtnRef}
