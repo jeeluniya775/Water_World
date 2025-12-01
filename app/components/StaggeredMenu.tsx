@@ -47,8 +47,6 @@ export const StaggeredMenu: React.FC<StaggeredMenuProps> = ({
   changeMenuColorOnOpen = true,
   isFixed = false,
   closeOnClickAway = true,
-  onMenuOpen,
-  onMenuClose,
 }) => {
   const [open, setOpen] = useState(false);
   const openRef = useRef(false);
