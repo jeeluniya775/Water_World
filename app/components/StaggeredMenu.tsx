@@ -353,16 +353,14 @@ export const StaggeredMenu: React.FC<StaggeredMenuProps> = ({
     openRef.current = target;
     setOpen(target);
     if (target) {
-      onMenuOpen?.();
       playOpen();
     } else {
-      onMenuClose?.();
       playClose();
     }
     animateIcon(target);
     animateColor(target);
     animateText(target);
-  }, [playOpen, playClose, animateIcon, animateColor, animateText, onMenuOpen, onMenuClose]);
+  }, [playOpen, playClose, animateIcon, animateColor, animateText]);
 
   const closeMenu = useCallback(() => {
     if (openRef.current) {
