@@ -7,23 +7,69 @@ const StaggeredMenu = () => {
   const [isOpen, setIsOpen] = useState(false);
 
   const menuItems = [
-    { label: 'Home', href: '#' },
-    { label: 'About', href: '#' },
-    { label: 'Types', href: '#' },
-    { label: 'Contact', href: '#' },
+    { label: 'Home', number: '01' },
+    { label: 'About', number: '02' },
+    { label: 'Projects', number: '03' },
+    { label: 'Contact', number: '04' },
   ];
 
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
+  const colors = ['#B19EEF', '#5227FF', '#2D1B69'];
+
+  const prelayerVariants = {
+    hidden: (direction: number) => ({
+      x: direction > 0 ? 100 : -100,
+      opacity: 0,
+    }),
+    visible: (direction: number) => ({
+      x: 0,
       opacity: 1,
       transition: {
-        staggerChildren: 0.1,
-        delayChildren: 0.1,
+        duration: 0.5,
+        ease: 'power4.out',
+      },
+    }),
+    exit: (direction: number) => ({
+      x: direction > 0 ? 100 : -100,
+      opacity: 0,
+      transition: {
+        duration: 0.32,
+        ease: 'power3.in',
+      },
+    }),
+  };
+
+  const panelVariants = {
+    hidden: {
+      x: 100,
+      opacity: 0,
+    },
+    visible: {
+      x: 0,
+      opacity: 1,
+      transition: {
+        duration: 0.65,
+        ease: 'power4.out',
+        delay: 0.15,
       },
     },
     exit: {
+      x: 100,
       opacity: 0,
+      transition: {
+        duration: 0.32,
+        ease: 'power3.in',
+      },
+    },
+  };
+
+  const containerVariants = {
+    visible: {
+      transition: {
+        staggerChildren: 0.1,
+        delayChildren: 0.5,
+      },
+    },
+    exit: {
       transition: {
         staggerChildren: 0.05,
         staggerDirection: -1,
@@ -32,18 +78,24 @@ const StaggeredMenu = () => {
   };
 
   const itemVariants = {
-    hidden: { opacity: 0, y: -20 },
+    hidden: {
+      y: 140,
+      opacity: 0,
+      rotate: 10,
+    },
     visible: {
-      opacity: 1,
       y: 0,
+      opacity: 1,
+      rotate: 0,
       transition: {
-        duration: 0.3,
-        ease: 'easeOut',
+        duration: 1,
+        ease: 'power4.out',
       },
     },
     exit: {
+      y: 140,
       opacity: 0,
-      y: -20,
+      rotate: 10,
       transition: {
         duration: 0.2,
         ease: 'easeIn',
@@ -51,92 +103,146 @@ const StaggeredMenu = () => {
     },
   };
 
+  const numberVariants = {
+    hidden: {
+      opacity: 0,
+    },
+    visible: {
+      opacity: 1,
+      transition: {
+        duration: 0.6,
+        ease: 'power2.out',
+        delay: 0.1,
+      },
+    },
+    exit: {
+      opacity: 0,
+      transition: {
+        duration: 0.2,
+      },
+    },
+  };
+
   return (
-    <div className="fixed top-0 left-0 right-0 z-50">
+    <div className="fixed top-0 left-0 right-0 z-50 w-full h-screen">
       {/* Header with toggle button */}
-      <header className="flex items-center justify-between px-4 py-4 sm:px-6 lg:px-8">
-        <div className="text-2xl font-bold text-gray-900 dark:text-white">
-          STAY
+      <header className="staggered-menu-header">
+        <div className="staggered-menu-logo">
+          React Bits
         </div>
 
         {/* Menu Toggle Button */}
         <motion.button
           onClick={() => setIsOpen(!isOpen)}
-          className="relative flex flex-col justify-center items-center w-10 h-10 gap-1.5 cursor-pointer group"
-          aria-label="Toggle menu"
+          className="staggered-menu-toggle"
+          aria-label={isOpen ? 'Close menu' : 'Open menu'}
+          aria-expanded={isOpen}
         >
-          {/* Top line */}
           <motion.span
             initial={false}
             animate={isOpen ? { rotate: 45, y: 8 } : { rotate: 0, y: 0 }}
             transition={{ duration: 0.3 }}
-            className="w-6 h-0.5 bg-gray-900 dark:bg-white rounded-full group-hover:bg-blue-600 dark:group-hover:bg-blue-400 transition-colors"
+            className="staggered-menu-line"
           />
-
-          {/* Middle line */}
           <motion.span
             initial={false}
             animate={isOpen ? { opacity: 0 } : { opacity: 1 }}
             transition={{ duration: 0.3 }}
-            className="w-6 h-0.5 bg-gray-900 dark:bg-white rounded-full group-hover:bg-blue-600 dark:group-hover:bg-blue-400 transition-colors"
+            className="staggered-menu-line"
           />
-
-          {/* Bottom line */}
           <motion.span
             initial={false}
             animate={isOpen ? { rotate: -45, y: -8 } : { rotate: 0, y: 0 }}
             transition={{ duration: 0.3 }}
-            className="w-6 h-0.5 bg-gray-900 dark:bg-white rounded-full group-hover:bg-blue-600 dark:group-hover:bg-blue-400 transition-colors"
+            className="staggered-menu-line"
           />
+          <span className="staggered-menu-label">
+            {isOpen ? 'Close' : 'Menu'}
+          </span>
         </motion.button>
       </header>
 
-      {/* Animated Menu */}
+      {/* Colored Prelayers */}
       <AnimatePresence>
         {isOpen && (
-          <motion.nav
-            initial={{ opacity: 0, y: -10 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -10 }}
-            transition={{ duration: 0.2 }}
-            className="bg-white dark:bg-gray-900 border-b border-gray-200 dark:border-gray-800"
-          >
-            <motion.div
-              className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8"
-              variants={containerVariants}
-              initial="hidden"
-              animate="visible"
-              exit="exit"
-            >
-              <div className="space-y-3 sm:space-y-4">
-                {menuItems.map((item, index) => (
-                  <motion.a
-                    key={item.label}
-                    href={item.href}
-                    variants={itemVariants}
-                    onClick={() => setIsOpen(false)}
-                    className="menu-item-link"
-                  >
-                    <span className="menu-item-text">{item.label}</span>
-                  </motion.a>
-                ))}
-              </div>
-            </motion.div>
-          </motion.nav>
+          <>
+            {colors.map((color, idx) => (
+              <motion.div
+                key={`prelayer-${idx}`}
+                custom={1}
+                variants={prelayerVariants}
+                initial="hidden"
+                animate="visible"
+                exit="exit"
+                className="staggered-menu-prelayer"
+                style={{
+                  background: color,
+                  right: 0,
+                  zIndex: 9 - idx,
+                  width: `clamp(260px, 38vw, 420px)`,
+                  animationDelay: `${idx * 0.07}s`,
+                }}
+              />
+            ))}
+          </>
         )}
       </AnimatePresence>
 
-      {/* Overlay backdrop */}
+      {/* Main Menu Panel */}
       <AnimatePresence>
         {isOpen && (
           <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.2 }}
-            className="fixed inset-0 bg-black/20 dark:bg-black/40 z-40 top-20"
-            onClick={() => setIsOpen(false)}
-          />
+            className="staggered-menu-panel-wrapper"
+            initial="hidden"
+            animate="visible"
+            exit="exit"
+          >
+            {/* Overlay backdrop */}
+            <motion.div
+              className="staggered-menu-overlay"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.2 }}
+              onClick={() => setIsOpen(false)}
+            />
+
+            {/* Menu Panel */}
+            <motion.nav
+              variants={panelVariants}
+              className="staggered-menu-panel"
+            >
+              <motion.div
+                className="staggered-menu-panel-content"
+                variants={containerVariants}
+                initial="hidden"
+                animate="visible"
+                exit="exit"
+              >
+                <ul className="staggered-menu-list">
+                  {menuItems.map((item, idx) => (
+                    <motion.li
+                      key={item.label}
+                      variants={itemVariants}
+                      className="staggered-menu-item-wrapper"
+                    >
+                      <a href="#" className="staggered-menu-item">
+                        <span className="staggered-menu-item-label">
+                          {item.label}
+                        </span>
+                        <motion.span
+                          variants={numberVariants}
+                          className="staggered-menu-item-number"
+                        >
+                          {item.number}
+                        </motion.span>
+                      </a>
+                    </motion.li>
+                  ))}
+                </ul>
+              </motion.div>
+            </motion.nav>
+          </motion.div>
         )}
       </AnimatePresence>
     </div>
