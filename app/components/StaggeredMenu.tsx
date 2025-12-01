@@ -399,6 +399,8 @@ export const StaggeredMenu: React.FC<StaggeredMenuProps> = ({
     };
   }, [closeOnClickAway, open, closeMenu]);
 
+  const wrapperStyle = accentColor ? { '--sm-accent': accentColor } as React.CSSProperties : undefined;
+
   return (
     <div
       className={
@@ -406,7 +408,7 @@ export const StaggeredMenu: React.FC<StaggeredMenuProps> = ({
         'staggered-menu-wrapper' +
         (isFixed ? ' fixed-wrapper' : '')
       }
-      style={accentColor ? { ('--sm-accent' as any): accentColor } : undefined}
+      style={wrapperStyle}
       data-position={position}
       data-open={open || undefined}
     >
