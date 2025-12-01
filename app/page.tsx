@@ -32,8 +32,6 @@ export default function Home() {
         logoUrl="/next.svg"
         accentColor="#ff6b6b"
         isFixed={true}
-        onMenuOpen={() => console.log('Menu opened')}
-        onMenuClose={() => console.log('Menu closed')}
       />
     </div>
   );
