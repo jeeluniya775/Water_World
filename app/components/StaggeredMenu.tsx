@@ -30,8 +30,6 @@ interface StaggeredMenuProps {
   changeMenuColorOnOpen?: boolean;
   isFixed?: boolean;
   closeOnClickAway?: boolean;
-  onMenuOpen?: () => void;
-  onMenuClose?: () => void;
 }
 
 export const StaggeredMenu: React.FC<StaggeredMenuProps> = ({
