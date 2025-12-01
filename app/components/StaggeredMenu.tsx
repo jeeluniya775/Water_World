@@ -2,6 +2,7 @@
 
 import React, { useCallback, useLayoutEffect, useRef, useState } from 'react';
 import { gsap } from 'gsap';
+import Shuffle from './Shuffle';
 import './StaggeredMenu.css';
 
 interface MenuItem {
